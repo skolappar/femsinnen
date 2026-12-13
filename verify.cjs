@@ -18,13 +18,14 @@ for (let n = 1; n <= 3; n++) {
 }
 const ids = new Set(D.SINNEN.map(s => s.id));
 ok(ids.size === 5, "fem sinnen krävs");
+for (const id of ids) ok(fs.existsSync(path.join(__dirname, "public/bilder/ikon-" + id + ".svg")), "ikon saknas: " + id);
 const sedda = new Set();
 for (const u of D.UPPGIFTER) {
   ok(typeof u.fraga === "string" && u.fraga.length > 20, "fråga saknas: " + u.scen);
   ok(u.fraga.trim().endsWith("?"), "frågan ska sluta med frågetecken: " + u.fraga);
   ok(!sedda.has(u.fraga), "dubbl. fråga: " + u.fraga);
   sedda.add(u.fraga);
-  ok(app.includes("    " + u.scen + ": function"), "scen saknas i app.js: " + u.scen);
+  ok(fs.existsSync(path.join(__dirname, "public/bilder", u.scen + ".svg")), "bild saknas: bilder/" + u.scen + ".svg");
   ok(Array.isArray(u.val) && u.val.length === u.niva + 2, "antal val ska vara niva+2: " + u.fraga);
   ok(u.val.includes(u.ratt), "rätt sinne saknas bland valen: " + u.fraga);
   ok(new Set(u.val).size === u.val.length, "dubbla val: " + u.fraga);

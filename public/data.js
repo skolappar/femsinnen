@@ -1,4 +1,4 @@
-/* Fem sinnen – data. Biologi åk 1–3. Allt ritas i kod. */
+/* Fem sinnen – data. Biologi åk 1–3. Bilderna ligger i public/bilder. */
 window.SINNEN = {
   NAMN: "Fem sinnen",
   SINNEN: [
@@ -33,9 +33,9 @@ window.SINNEN = {
       ratt: "nasa", val: ["nasa", "ora", "oga"],
       forklaring: "Du luktar med näsan. Doftämnen från blomman fastnar högt uppe i näsan." },
 
-    { niva: 2, scen: "brod", fraga: "Nybakat bröd står i ugnen. Hur märker du det?",
+    { niva: 2, scen: "brod", fraga: "Bröd bakas i ugnen. Du är i ett annat rum. Hur märker du det?",
       ratt: "nasa", val: ["nasa", "oga", "ora", "hand"],
-      forklaring: "Du känner doften med näsan redan innan du ser brödet. Lukten går före smaken." },
+      forklaring: "Du känner doften med näsan fast du inte ser brödet. Doften sprids genom luften till alla rum." },
     { niva: 2, scen: "isbit", fraga: "Du håller en isbit i handen. Hur märker du att den är kall?",
       ratt: "hand", val: ["hand", "oga", "tunga", "nasa"],
       forklaring: "Du känner kylan med huden på handen. Huden känner värme, kyla, beröring och tryck." },
@@ -46,12 +46,12 @@ window.SINNEN = {
       ratt: "oga", val: ["oga", "ora", "tunga", "hand"],
       forklaring: "Du ser ljuset med ögat. Ögat behöver ljus för att kunna se något alls." },
 
-    { niva: 3, scen: "strumpa", fraga: "Du känner att strumpan är blöt. Hur märker du det?",
+    { niva: 3, scen: "strumpa", fraga: "Du tar upp en strumpa från golvet. Hur märker du att den är blöt?",
       ratt: "hand", val: ["hand", "oga", "ora", "nasa", "tunga"],
-      forklaring: "Du känner det med huden, framför allt på fötterna och händerna. Fukt känns som kyla och tyngd." },
-    { niva: 3, scen: "rok", fraga: "Det luktar rök i trapphuset. Hur märker du det först?",
+      forklaring: "Du känner det med huden på handen. Huden känner kyla och beröring, och en blöt strumpa känns kall och tung." },
+    { niva: 3, scen: "rok", fraga: "Det kommer rök i trapphuset, men du tittar åt andra hållet. Hur märker du den?",
       ratt: "nasa", val: ["nasa", "oga", "ora", "tunga", "hand"],
-      forklaring: "Näsan känner röklukten ofta före ögat ser röken. Därför är lukten ett viktigt larm." },
+      forklaring: "Du känner röklukten med näsan fast du inte ser röken. Därför är lukten ett viktigt larm." },
     { niva: 3, scen: "kaffe", fraga: "Någon har socker i kaffet. Hur märker du att det är sött?",
       ratt: "tunga", val: ["tunga", "nasa", "hand", "oga", "ora"],
       forklaring: "Du smakar det med tungan. Näsan hjälper till med doften, men sötman känner tungan." },

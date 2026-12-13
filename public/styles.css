@@ -27,12 +27,13 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
   flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
   background: #fffdf7; border: 3px solid #e2dac6; border-radius: 20px; padding: 6px;
 }
-.scen svg { height: 100%; width: 100%; max-height: 34dvh; display: block; }
+.scen img { height: 100%; width: 100%; max-height: 52dvh; display: block; object-fit: contain; aspect-ratio: 16 / 9; user-select: none; }
 
 /* ---------- svarskort ---------- */
 .kortrad {
   flex: 0 0 auto; display: grid; gap: 10px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  width: 100%; max-width: calc(var(--n, 5) * 190px); margin: 0 auto;
 }
 .kort {
   position: relative; min-height: 118px; padding: 6px;
@@ -40,7 +41,7 @@ button { font-family: inherit; cursor: pointer; touch-action: manipulation; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   color: var(--text);
 }
-.kort svg { width: 62px; height: 62px; display: block; }
+.kort img { width: 72px; height: 72px; display: block; user-select: none; }
 .kort-namn { font-size: clamp(15px, 1.6vw, 19px); line-height: 1.15; font-weight: 700; text-align: center; }
 .kort:active { transform: scale(.985); }
 .kort.ratt { border-color: #4f8a4a; background: #eef7ea; }
@@ -86,16 +87,16 @@ h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; color: var(--mork); }
   .hud { padding-left: calc(88px + env(safe-area-inset-left)); }
   .kortrad { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .kort { min-height: 96px; }
-  .kort svg { width: 48px; height: 48px; }
+  .kort img { width: 56px; height: 56px; }
   .fragrad { font-size: 18px; }
   .forklaring { min-height: 0; }
-  .scen svg { max-height: 26dvh; }
+  .scen img { max-height: 34dvh; }
 }
 @media (max-height: 720px) {
   .kort { min-height: 92px; }
-  .kort svg { width: 46px; height: 46px; }
+  .kort img { width: 52px; height: 52px; }
   .kort-namn { font-size: 15px; }
   .forklaring { min-height: 62px; font-size: 15px; }
-  .scen svg { max-height: 28dvh; }
+  .scen img { max-height: 40dvh; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
