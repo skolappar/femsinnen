@@ -151,7 +151,7 @@
   function ljudStart() {
     try {
       var a = new Audio('ljud/' + (window.__ROST_TYST || Object.keys(ROST)[0] && ROST[Object.keys(ROST)[0]] || '') + '.mp3');
-      a.volume = 0;
+      a.muted = true;   /* iOS ignores volume, so a "silent" unlock must be muted */
       var p = a.play();
       if (p && p.catch) p.catch(function () {});
       setTimeout(function () { try { a.pause(); } catch (e) {} }, 60);

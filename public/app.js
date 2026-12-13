@@ -2,7 +2,7 @@
 (function () {
   "use strict";
   var D = window.SINNEN;
-  var S = { niva: 1, idx: 0, stjarnor: 0, fel: 0, klar: false, ljud: true };
+  var S = { niva: 1, idx: 0, stjarnor: 0, nivaStart: 0, fel: 0, klar: false, ljud: true };
 
   var $ = function (id) { return document.getElementById(id); };
   var hudniva = $("hudniva"), hudupg = $("hudupg"), hudstjarnor = $("hudstjarnor");
@@ -137,10 +137,11 @@
   }
 
   /* ---------- spel ---------- */
-  function visa() {
+  /* behall: the level's intro was just queued – let it finish before the question */
+  function visa(behall) {
     var u = nu(); if (!u) return;
     S.fel = 0; S.klar = false;
-    tyst();
+    if (!behall) tyst();
     scen.innerHTML = bild(u.scen);
     fragrad.textContent = u.fraga;
     forklaring.hidden = true; forklaring.textContent = "";
@@ -176,7 +177,6 @@
       forklaring.hidden = false;
       nasta.hidden = false;
       prata(D.RATT + " " + u.forklaring);
-      skicka("round_done", 100);
       nasta.focus();
     } else {
       S.fel++;
@@ -200,6 +200,8 @@
 
   function nivaKlar() {
     tyst();
+    /* a round is a level: the share of its tasks solved on the first try */
+    skicka("round_done", Math.round(100 * (S.stjarnor - S.nivaStart) / Math.max(1, items().length)));
     $("spela").hidden = true;
     if (S.niva < D.NIVAER.length) {
       $("niva-titel").textContent = "Nivån är klar!";
@@ -212,19 +214,22 @@
       $("slut-stjarnor").textContent = "★ " + S.stjarnor + " av " + D.UPPGIFTER.length;
       $("slutskarm").hidden = false;
       prata(D.ALLA_KLARA);
-      skicka("level", S.niva);
+      prata(D.SLUT_RAD);
     }
   }
 
   function starta(niva) {
     S.niva = niva || 1; S.idx = 0; S.fel = 0;
     if (S.niva === 1) S.stjarnor = 0;
+    S.nivaStart = S.stjarnor;
     $("startskarm").hidden = true; $("nivaklar").hidden = true; $("slutskarm").hidden = true;
     $("spela").hidden = false;
     var intro = D.NIVAER.filter(function (n) { return n.niva === S.niva; })[0];
+    tyst();
     if (intro) prata(intro.intro);
+    skicka("level", S.niva);
     skicka("round_start");
-    visa();
+    visa(true);
   }
 
   $("startskarm").querySelector(".play").addEventListener("click", function () { starta(1); });
