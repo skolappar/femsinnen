@@ -100,3 +100,32 @@ h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; color: var(--mork); }
   .scen img { max-height: 40dvh; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* ---------- startskärm och resultat ---------- */
+.kotte { width: clamp(96px, 16vh, 140px); height: auto; display: block; margin: 0 auto 6px; }
+.rad { font-size: 16px; color: #6b6455; margin: -10px 0 18px; }
+.version.synlig { font-size: 13px; color: #8a8272; margin: 12px 0 2px; }
+.rostrad { font-size: 12px; color: #8a8272; margin: 0; }
+.rostrad a { color: #8a8272; }
+.slutstjarnor { letter-spacing: 2px; }
+.resultat { font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; color: var(--mork); margin: 0 0 22px; }
+.knapprad { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.knapprad .play { margin: 0; }
+.andra {
+  min-height: 60px; min-width: 160px; padding: 0 24px; border-radius: 16px;
+  background: var(--kort); color: var(--mork); border: 3px solid var(--ljus); font-size: 19px; font-weight: 700;
+}
+.andra:active { transform: translateY(2px); }
+@media (max-height: 700px) { .kotte { width: 84px; } }
+/* centrerat, men rullbart när rutan för vuxna är öppen */
+.skarm { align-items: flex-start; }
+.skarm > .start-lada { margin: auto; }
+
+/* frågan med sin högtalare (läser upp igen) */
+.fragrad-rad { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.hor-igen {
+  flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; padding: 10px;
+  background: var(--kort); border: 2px solid var(--ljus); color: var(--accent);
+}
+.hor-igen svg { width: 100%; height: 100%; display: block; }
+.hor-igen:active { transform: scale(.95); }

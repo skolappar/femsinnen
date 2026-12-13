@@ -97,18 +97,33 @@
     skicka("round_done", Math.round(100 * (S.stjarnor - S.nivaStart) / Math.max(1, items().length)));
     $("spela").hidden = true;
     if (S.niva < D.NIVAER.length) {
-      $("niva-titel").textContent = "Nivån är klar!";
-      $("niva-stjarnor").textContent = "★ " + (S.stjarnor - S.nivaStart) + " av " + items().length;
-      $("niva-vidare").textContent = "Nästa nivå";
+      var fick = S.stjarnor - S.nivaStart, av = items().length;
+      $("niva-titel").textContent = "Nivå " + S.niva + " är klar!";
+      $("niva-stjarnor").textContent = stjarnrad(fick, av);
+      $("niva-rad").textContent = fick + " av " + av + " rätt på första försöket";
       $("nivaklar").hidden = false;
       prata(D.NIVA_KLAR);
     } else {
       $("slut-rad").textContent = D.SLUT_RAD;
-      $("slut-stjarnor").textContent = "★ " + S.stjarnor + " av " + D.UPPGIFTER.length;
+      $("slut-stjarnor").textContent = stjarnrad(S.stjarnor, D.UPPGIFTER.length);
+      $("slut-antal").textContent = S.stjarnor + " av " + D.UPPGIFTER.length + " rätt på första försöket";
       $("slutskarm").hidden = false;
       prata(D.ALLA_KLARA);
       prata(D.SLUT_RAD);
     }
+  }
+
+  /* ★ för varje uppgift rätt på första försöket, ☆ för resten */
+  function stjarnrad(fick, av) {
+    var t = "";
+    for (var i = 0; i < av; i++) t += i < fick ? "★" : "☆";
+    return t;
+  }
+
+  function tillStart() {
+    tyst();
+    $("spela").hidden = true; $("nivaklar").hidden = true; $("slutskarm").hidden = true;
+    $("startskarm").hidden = false;
   }
 
   function starta(niva) {
@@ -128,6 +143,21 @@
   $("startskarm").querySelector(".play").addEventListener("click", function () { starta(1); });
   $("niva-vidare").addEventListener("click", function () { starta(S.niva + 1); });
   $("spela-igen").addEventListener("click", function () { starta(1); });
+  /* högtalaren vid frågan: läser frågan igen – eller förklaringen när svaret är rätt */
+  $("horigen").addEventListener("click", function () {
+    var u = nu(); if (!u) return;
+    tyst();
+    prata(S.klar ? D.RATT + " " + u.forklaring : u.fraga);
+  });
+  /* röstraden på startskärmen öppnar rutan för vuxna vid hela attributionen */
+  $("rostlank").addEventListener("click", function (e) {
+    e.preventDefault();
+    document.querySelector("details.vuxen").open = true;
+    $("rosten").scrollIntoView({ block: "center" });
+  });
+  $("niva-igen").addEventListener("click", function () { S.stjarnor = S.nivaStart; starta(S.niva); });
+  $("niva-tillbaka").addEventListener("click", tillStart);
+  $("slut-tillbaka").addEventListener("click", tillStart);
   nasta.addEventListener("click", nastaUppgift);
   ljudknapp.addEventListener("click", function () {
     S.ljud = !S.ljud;
